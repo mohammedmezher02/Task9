@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Document</title>
+</head>
+<script>
+		
+		var items = [];
+
+		
+		function addItem() {
+			var input = document.getElementById('itemInput');
+			var value = input.value;
+			if (value !== "") {
+				items.push(value);
+				input.value = "";
+			}
+		}
+
+		
+		function showItems() {
+			var output = document.getElementById('output');
+			output.innerHTML = "";
+			for (var i = 0; i < items.length; i++) {
+				output.innerHTML += "Item " + (i+1) + ": " + items[i] + "<br>";
+			}
+		}
+	</script>
+<body>
+	<h2>Add Items to Array</h2>
+	<input type="text" id="itemInput">
+	<button onclick="addItem()">Add</button>
+	<button onclick="showItems()">Show Items</button>
+	<div id="output"></div>
+	
+</body>
+</html>
